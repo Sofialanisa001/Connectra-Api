@@ -18,7 +18,7 @@ if(isset($data['id_usuario']) && isset($data['titulo'])) {
     $descripcion = isset($data['descripcion']) ? $data['descripcion'] : ""; 
     
     // 0 = ELIMINADO, 1 = PUBLICADO, 2 = BORRADOR
-    $estado = isset($data['estado']) ? $data['estado'] : 1; 
+    $estado = isset($data['estado']) ? $data['estado'] : "PUBLICADO"; 
 
     $sql = "CALL sp_crear_publicacion(?, ?, ?, ?)";
     
@@ -26,8 +26,8 @@ if(isset($data['id_usuario']) && isset($data['titulo'])) {
     
     if ($stmt) {
         // hacemos los binding
-        // "issi" = int, string, string, int
-        $stmt->bind_param("issi", $id_usuario, $titulo, $descripcion, $estado);
+        // "isss" = int, string, string, string
+        $stmt->bind_param("isss", $id_usuario, $titulo, $descripcion, $estado);
 
         // ejecutar
         if ($stmt->execute()) {
