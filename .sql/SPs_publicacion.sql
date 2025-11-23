@@ -12,7 +12,7 @@ CREATE PROCEDURE sp_crear_publicacion(
 )
 BEGIN
     INSERT INTO publicaciones (id_usuario, titulo, descripcion, estado, fecha_creacion, fecha_modificacion) 
-    VALUES (p_id_usuario, p_titulo, p_descripcion, p_estado, p_fecha, p_fecha);
+    VALUES (p_id_usuario, p_titulo, p_descripcion, p_estado, p_fecha, NULL);
     
     SELECT LAST_INSERT_ID() as id_publicacion;
 END$$
@@ -33,7 +33,7 @@ CREATE PROCEDURE sp_crear_imagen(
 )
 BEGIN
     INSERT INTO imagenes (id_publicacion, imagen, descripcion, estado, fecha_creacion, fecha_modificacion) 
-    VALUES (p_id_publicacion, p_imagen, p_descripcion, p_estado, p_fecha, p_fecha);
+    VALUES (p_id_publicacion, p_imagen, p_descripcion, p_estado, p_fecha, NULL);
     
     SELECT LAST_INSERT_ID() as id_imagen;
 END$$
@@ -58,7 +58,7 @@ BEGIN
         U.avatar           
     FROM publicaciones P
     INNER JOIN usuarios U ON P.id_usuario = U.id_usuario
-    WHERE P.estado = 1     
+    WHERE P.estado = "PUBLICADO"     
     ORDER BY P.fecha_creacion DESC;
 END$$
 
