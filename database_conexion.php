@@ -1,9 +1,9 @@
 <?php
 $server = "localhost";
 $usuario = "root";
-$contrasena = "2050328";
+$contrasena = "";
 $db_nombre = "connectra";
-$puerto = 3307; 
+$puerto = 3310; 
 
 $conn = new mysqli($server, $usuario, $contrasena, $db_nombre, $puerto);
 
