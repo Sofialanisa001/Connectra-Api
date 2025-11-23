@@ -1,37 +1,46 @@
-DELIMITER $$
+-- Publicacion
 
+DROP PROCEDURE IF EXISTS sp_crear_publicacion;
+
+DELIMITER $$
 CREATE PROCEDURE sp_crear_publicacion(
     IN p_id_usuario INT,
     IN p_titulo VARCHAR(150),
     IN p_descripcion VARCHAR(255),
-    IN p_estado INT
+    IN p_estado VARCHAR(50),
+    IN p_fecha DATETIME
 )
 BEGIN
-    -- Insertamos la publicación
-    INSERT INTO publicaciones (id_usuario, titulo, descripcion, estado) 
-    VALUES (p_id_usuario, p_titulo, p_descripcion, p_estado);
+    INSERT INTO publicaciones (id_usuario, titulo, descripcion, estado, fecha_creacion, fecha_modificacion) 
+    VALUES (p_id_usuario, p_titulo, p_descripcion, p_estado, p_fecha, p_fecha);
     
     SELECT LAST_INSERT_ID() as id_publicacion;
 END$$
-
 DELIMITER ;
 
-DELIMITER $$
 
+-- Imagenes
+
+DROP PROCEDURE IF EXISTS sp_crear_imagen;
+
+DELIMITER $$
 CREATE PROCEDURE sp_crear_imagen(
     IN p_id_publicacion INT,
     IN p_imagen LONGBLOB,
     IN p_descripcion VARCHAR(255),
-    IN p_estado INT
+    IN p_estado INT,
+    IN p_fecha DATETIME 
 )
 BEGIN
-    INSERT INTO imagenes (id_publicacion, imagen, descripcion, estado) 
-    VALUES (p_id_publicacion, p_imagen, p_descripcion, p_estado);
+    INSERT INTO imagenes (id_publicacion, imagen, descripcion, estado, fecha_creacion, fecha_modificacion) 
+    VALUES (p_id_publicacion, p_imagen, p_descripcion, p_estado, p_fecha, p_fecha);
     
     SELECT LAST_INSERT_ID() as id_imagen;
 END$$
-
 DELIMITER ;
+
+
+-- Obtener publis
 
 DELIMITER $$
 

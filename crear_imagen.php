@@ -14,17 +14,18 @@ if(isset($data['id_publicacion']) && isset($data['imagen_base64'])) {
     $imagen_base64 = $data['imagen_base64'];
     $descripcion = isset($data['descripcion']) ? $data['descripcion'] : "";
     $estado = isset($data['estado']) ? $data['estado'] : 1; 
+    $fecha = isset($data['fecha_creacion']) ? $data['fecha_creacion'] : date('Y-m-d H:i:s');
     
     // texto a binario
     $imagenBinaria = base64_decode($imagen_base64);
 
-    $sql = "CALL sp_crear_imagen(?, ?, ?, ?)";
+    $sql = "CALL sp_crear_imagen(?, ?, ?, ?, ?)";
     
     $stmt = $conn->prepare($sql);
     
     if ($stmt) {
         $null = null; 
-        $stmt->bind_param("ibsi", $id_publicacion, $null, $descripcion, $estado);
+        $stmt->bind_param("ibsis", $id_publicacion, $null, $descripcion, $estado, $fecha);
 
         // se manda lo binario separado
         $stmt->send_long_data(1, $imagenBinaria);

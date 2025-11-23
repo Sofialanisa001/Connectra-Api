@@ -20,14 +20,17 @@ if(isset($data['id_usuario']) && isset($data['titulo'])) {
     // 0 = ELIMINADO, 1 = PUBLICADO, 2 = BORRADOR
     $estado = isset($data['estado']) ? $data['estado'] : "PUBLICADO"; 
 
-    $sql = "CALL sp_crear_publicacion(?, ?, ?, ?)";
+    // RECIBIR LA FECHA
+    $fecha = isset($data['fecha_creacion']) ? $data['fecha_creacion'] : date('Y-m-d H:i:s');
+
+    $sql = "CALL sp_crear_publicacion(?, ?, ?, ?, ?)";
     
     $stmt = $conn->prepare($sql);
     
     if ($stmt) {
         // hacemos los binding
-        // "isss" = int, string, string, string
-        $stmt->bind_param("isss", $id_usuario, $titulo, $descripcion, $estado);
+        // "issss" = int, string, string, string, string
+        $stmt->bind_param("issss", $id_usuario, $titulo, $descripcion, $estado, $fecha);
 
         // ejecutar
         if ($stmt->execute()) {
