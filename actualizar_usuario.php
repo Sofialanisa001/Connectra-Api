@@ -1,4 +1,8 @@
 <?php
+
+error_reporting(0);
+ini_set('display_errors', 0);
+
 header('Content-Type: application/json; charset=utf-8');
 require 'database_conexion.php';
 
@@ -29,7 +33,9 @@ if(isset($data['id_usuario']) && isset($data['correo']) && isset($data['alias'])
             $id_usuario, $correo, $contrasena, $nombre, $apellidoP, $apellidoM, 
             $alias, $telefono, $direccion, $null
         );
-        $stmt->send_long_data(9, $avatarBinario);
+        if ($avatarBinario !== null) {
+            $stmt->send_long_data(9, $avatarBinario);
+        }
 
         try {
             if ($stmt->execute()) {
