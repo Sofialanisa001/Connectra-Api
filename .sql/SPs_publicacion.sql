@@ -46,7 +46,9 @@ DELIMITER $$
 
 DROP PROCEDURE IF EXISTS sp_obtener_publicaciones$$
 
-CREATE PROCEDURE sp_obtener_publicaciones()
+CREATE PROCEDURE sp_obtener_publicaciones(
+    IN p_logged_id INT
+)
 BEGIN
     SELECT 
         P.id_publicacion,
@@ -55,13 +57,35 @@ BEGIN
         P.descripcion,
         P.fecha_creacion,
         U.alias,           
-        U.avatar           
+        U.avatar,
+
+        (SELECT COUNT(*) 
+         FROM votos V 
+         WHERE V.id_publicacion = P.id_publicacion 
+           AND V.tipo = 'LIKE' 
+           AND V.estado = 'ACTIVO') AS likes,
+
+        (SELECT COUNT(*) 
+         FROM votos V 
+         WHERE V.id_publicacion = P.id_publicacion 
+           AND V.tipo = 'DISLIKE' 
+           AND V.estado = 'ACTIVO') AS dislikes,
+
+        (SELECT V.tipo
+         FROM votos V
+         WHERE V.id_publicacion = P.id_publicacion
+           AND V.id_usuario = p_logged_id
+           AND V.estado = 'ACTIVO'
+         LIMIT 1) AS user_vote
+
     FROM publicaciones P
-    INNER JOIN usuarios U ON P.id_usuario = U.id_usuario
-    WHERE P.estado = "PUBLICADO"     
+    INNER JOIN usuarios U 
+        ON P.id_usuario = U.id_usuario
+    WHERE P.estado = 'PUBLICADO'
     ORDER BY P.fecha_creacion DESC;
 END$$
 
 DELIMITER ;
 
-DELIMITER ;
+
+

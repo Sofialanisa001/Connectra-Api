@@ -24,7 +24,7 @@ $sql = "CALL sp_guardar_voto(
         " . ($id_comentario === "NULL" ? "NULL" : $id_comentario) . ",
         '$tipo',
         '$target',
-        '$estado' 
+        '$estado'  
     );";
 
 $result = mysqli_query($conn, $sql);

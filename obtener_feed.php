@@ -1,6 +1,6 @@
 <?php
-ini_set('memory_limit', '512M'); // Subir a 512MB
-ini_set('max_execution_time', 300); // Darle 5 minutos
+ini_set('memory_limit', '512M');
+ini_set('max_execution_time', 300);
 error_reporting(0);
 header('Content-Type: application/json; charset=utf-8');
 require 'database_conexion.php';
@@ -8,11 +8,14 @@ require 'database_conexion.php';
 $response = array();
 $response["publicaciones"] = array();
 
-$sql = "CALL sp_obtener_publicaciones()";
+// Obtener ID del usuario logeado
+$loggedId = isset($_GET["loggedId"]) ? intval($_GET["loggedId"]) : 0;
+
+// Llamar SP CON parámetro
+$sql = "CALL sp_obtener_publicaciones($loggedId)";
 $result = $conn->query($sql);
 
 if ($result) {
-    // tenemos que liberar el SP para poder hacer otras consultas dentro del while
     $publicaciones = $result->fetch_all(MYSQLI_ASSOC);
     $result->close();
     $conn->next_result(); 
@@ -26,14 +29,19 @@ if ($result) {
         $item["fecha"] = $fila["fecha_creacion"];
         $item["alias"] = $fila["alias"];
         
-        // Avatar del usuario (Base64)
         $item["avatar_usuario"] = "";
         if(!empty($fila["avatar"])) {
             $item["avatar_usuario"] = base64_encode($fila["avatar"]);
         }
 
-        // Obtener las imágenes de la publicación
         $id_pub = $fila["id_publicacion"];
+
+
+        $item["likes"] = intval($fila["likes"]);
+        $item["dislikes"] = intval($fila["dislikes"]);
+        $item["user_vote"] = $fila["user_vote"];
+
+        // 📌 IMAGENES
         $sqlFotos = "SELECT imagen, descripcion FROM imagenes WHERE id_publicacion = $id_pub AND estado = 1";
         $resFotos = $conn->query($sqlFotos);
         
@@ -42,16 +50,12 @@ if ($result) {
             while($foto = $resFotos->fetch_assoc()) {
                 $imgItem = array();
                 $imgItem["descripcion"] = $foto["descripcion"];
-                // Convertir BLOB imagen a Base64
                 $imgItem["imagen_base64"] = base64_encode($foto["imagen"]);
                 array_push($listaFotos, $imgItem);
             }
         }
-        
-        // Metemos la lista de fotos dentro de la publicación
         $item["imagenes"] = $listaFotos;
 
-        // Agregamos al array final
         array_push($response["publicaciones"], $item);
     }
 

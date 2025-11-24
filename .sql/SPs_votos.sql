@@ -34,3 +34,23 @@ BEGIN
 
 END $$
 DELIMITER ;
+
+DROP PROCEDURE IF EXISTS sp_obtener_votos_usuario;
+DELIMITER $$
+
+CREATE PROCEDURE sp_obtener_votos_usuario(
+    IN p_user_id INT
+)
+BEGIN
+    SELECT 
+        id_publicacion,
+        id_comentario,
+        tipo,
+        estado,
+        target
+    FROM votos
+    WHERE id_usuario = p_user_id
+      AND estado = 'ACTIVO';
+END $$
+
+DELIMITER ;
