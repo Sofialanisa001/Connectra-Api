@@ -22,7 +22,7 @@ if ($result) {
         $item["id_comentario"] = $fila["id_comentario"];
         $item["id_padre"] = $fila["id_padre"];
         $item["comentario"] = $fila["comentario"];
-        $item["fecha_creacion"] = $fila["fecha_creacion"];
+        $item["fecha_creacion"] = $fila["fecha_hora_creacion"];
         $item["alias"] = $fila["alias"];
         
         $item["avatar_usuario"] = "";
