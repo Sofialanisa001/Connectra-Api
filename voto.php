@@ -11,18 +11,20 @@ if (!$data) {
     exit;
 }
 
-$id_usuario    = $data["id_usuario"];
+$id_usuario     = $data["id_usuario"];
 $id_publicacion = isset($data["id_publicacion"]) ? $data["id_publicacion"] : "NULL";
 $id_comentario  = isset($data["id_comentario"]) ? $data["id_comentario"] : "NULL";
-$tipo          = $data["tipo"];
-$target        = $data["target"];
+$tipo           = $data["tipo"];
+$target         = $data["target"];
+$estado         = $data["estado"]; 
 
 $sql = "CALL sp_guardar_voto(
         $id_usuario,
         " . ($id_publicacion === "NULL" ? "NULL" : $id_publicacion) . ",
         " . ($id_comentario === "NULL" ? "NULL" : $id_comentario) . ",
         '$tipo',
-        '$target'
+        '$target',
+        '$estado' 
     );";
 
 $result = mysqli_query($conn, $sql);
