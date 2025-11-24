@@ -10,6 +10,7 @@ CREATE PROCEDURE sp_guardar_voto(
     IN p_estado VARCHAR(10)
 )
 BEGIN
+
     IF p_id_publicacion = 0 THEN SET p_id_publicacion = NULL; END IF;
     IF p_id_comentario = 0 THEN SET p_id_comentario = NULL; END IF;
 
@@ -26,8 +27,8 @@ BEGIN
         END IF;
 
     ELSE
-        INSERT INTO votos(id_usuario, id_publicacion, id_comentario, tipo, estado)
-        VALUES (p_id_usuario, p_id_publicacion, p_id_comentario, p_tipo, p_estado)
+        INSERT INTO votos(id_usuario, id_publicacion, id_comentario, tipo, estado, target)
+        VALUES (p_id_usuario, p_id_publicacion, p_id_comentario, p_tipo, p_estado, p_target)
         ON DUPLICATE KEY UPDATE tipo = p_tipo, estado = p_estado;
     END IF;
 

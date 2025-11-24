@@ -32,7 +32,7 @@ $result = mysqli_query($conn, $sql);
 if ($result) {
     echo json_encode(["exito" => true, "mensaje" => "Voto procesado"]);
 } else {
-    echo json_encode(["exito" => false, "mensaje" => mysqli_error($conn)]);
+    echo json_encode(["exito" => false, "mensaje" => mysqli_error($conn), "sql" => $sql]);
 }
 
 mysqli_close($conn);

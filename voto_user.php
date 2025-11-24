@@ -22,15 +22,23 @@ $response = [];
 $response["votos"] = [];
 
 if ($result) {
-    while ($fila = $result->fetch_assoc()) {
-        $item = array(
-            "id_publicacion" => $fila["id_publicacion"] ? intval($fila["id_publicacion"]) : null,
-            "id_comentario"  => $fila["id_comentario"] ? intval($fila["id_comentario"]) : null,
+
+    // Importante: obtener todos los datos ANTES de cerrar el SP
+    $votos = $result->fetch_all(MYSQLI_ASSOC);
+
+    // Cerrar result set del SP
+    $result->close();
+    $conn->next_result();
+
+    foreach ($votos as $fila) {
+        $item = [
+            "id_publicacion" => $fila["id_publicacion"] !== null ? intval($fila["id_publicacion"]) : null,
+            "id_comentario"  => $fila["id_comentario"] !== null ? intval($fila["id_comentario"]) : null,
             "tipo"           => $fila["tipo"],
             "target"         => $fila["target"]
-        );
+        ];
 
-        array_push($response["votos"], $item);
+        $response["votos"][] = $item;
     }
 
     echo json_encode([
@@ -38,6 +46,7 @@ if ($result) {
         "mensaje" => "Votos obtenidos",
         "votos" => $response["votos"]
     ]);
+
 } else {
     echo json_encode([
         "exito" => false,
