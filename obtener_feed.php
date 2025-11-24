@@ -38,6 +38,7 @@ if ($result) {
         $item["likes"] = intval($fila["likes"]);
         $item["dislikes"] = intval($fila["dislikes"]);
         $item["user_vote"] = $fila["user_vote"];
+        $item["comentarios"] = intVal($fila["comentarios"]);
 
         $sqlFotos = "SELECT imagen, descripcion FROM imagenes WHERE id_publicacion = $id_pub AND estado = 1";
         $resFotos = $conn->query($sqlFotos);

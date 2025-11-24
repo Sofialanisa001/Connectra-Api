@@ -76,7 +76,14 @@ BEGIN
          WHERE V.id_publicacion = P.id_publicacion
            AND V.id_usuario = p_logged_id
            AND V.estado = 'ACTIVO'
-         LIMIT 1) AS user_vote
+         LIMIT 1) AS user_vote,
+
+        (SELECT COUNT(*) 
+        FROM comentarios c
+        WHERE c.id_publicacion = P.id_publicacion
+        ) AS comentarios
+
+
 
     FROM publicaciones P
     INNER JOIN usuarios U 
