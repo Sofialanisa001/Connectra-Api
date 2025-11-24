@@ -87,5 +87,31 @@ END$$
 
 DELIMITER ;
 
+-- Actualizar publi
+DELIMITER $$
 
+DROP PROCEDURE IF EXISTS sp_actualizar_publicacion_feed$$
 
+CREATE PROCEDURE sp_actualizar_publicacion_feed(
+    IN p_id_publicacion INT,
+    IN p_id_usuario INT,
+    IN p_titulo VARCHAR(150),
+    IN p_descripcion VARCHAR(255),
+    IN p_estado VARCHAR(11),
+    IN p_fecha_modificacion DATETIME
+)
+BEGIN
+    UPDATE publicaciones
+    SET 
+        titulo = p_titulo,
+        descripcion = p_descripcion,
+        estado = p_estado,
+        fecha_modificacion = p_fecha_modificacion
+    WHERE id_publicacion = p_id_publicacion AND id_usuario = p_id_usuario;
+
+    SELECT COUNT(*) as existe
+    FROM publicaciones
+    WHERE id_publicacion = p_id_publicacion AND id_usuario = p_id_usuario;
+END$$
+
+DELIMITER ;
