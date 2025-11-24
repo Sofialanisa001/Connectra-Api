@@ -25,22 +25,17 @@ if(isset($data['correo']) && isset($data['contrasena']) && isset($data['alias'])
     $stmt = $conn->prepare($sql);
     
     if ($stmt) {
-        // s = string, b = blob. 
-        // correo, contrasena, nombre, apellido paterno, apellido materno, alias, telefono, direccion, avatar
-        
-        $null = null; // placeholder para el BLOB
+        $null = null; 
         
         $stmt->bind_param("ssssssssb", 
             $correo, $contrasena, $nombre, $apellidoP, $apellidoM, 
             $alias, $telefono, $direccion, $null
         );
 
-        // enviar el blob, el 8 es el parametro, empiezan con 0 
         $stmt->send_long_data(8, $avatarBinario);
 
         try {
             if ($stmt->execute()) {
-                // Obtener el SELECT LAST_INSERT_ID()
                 $resultado = $stmt->get_result();
                 $fila = $resultado->fetch_assoc();
                 

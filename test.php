@@ -1,7 +1,6 @@
 <?php
 header('Content-Type: application/json');
 
-// ARCHIVO PARA QUE EN POSTMAN TESTES TU CONEXION
 require 'database_conexion.php';
 
 if ($conn) {

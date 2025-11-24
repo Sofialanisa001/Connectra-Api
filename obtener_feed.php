@@ -8,10 +8,8 @@ require 'database_conexion.php';
 $response = array();
 $response["publicaciones"] = array();
 
-// Obtener ID del usuario logeado
 $loggedId = isset($_GET["loggedId"]) ? intval($_GET["loggedId"]) : 0;
 
-// Llamar SP CON parámetro
 $sql = "CALL sp_obtener_publicaciones($loggedId)";
 $result = $conn->query($sql);
 
@@ -41,7 +39,6 @@ if ($result) {
         $item["dislikes"] = intval($fila["dislikes"]);
         $item["user_vote"] = $fila["user_vote"];
 
-        // 📌 IMAGENES
         $sqlFotos = "SELECT imagen, descripcion FROM imagenes WHERE id_publicacion = $id_pub AND estado = 1";
         $resFotos = $conn->query($sqlFotos);
         

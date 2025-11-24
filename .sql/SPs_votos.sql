@@ -26,7 +26,6 @@ BEGIN
         END IF;
 
     ELSE
-        -- UPVOTE o DOWNVOTE (LIKE / DISLIKE)
         INSERT INTO votos(id_usuario, id_publicacion, id_comentario, tipo, estado)
         VALUES (p_id_usuario, p_id_publicacion, p_id_comentario, p_tipo, p_estado)
         ON DUPLICATE KEY UPDATE tipo = p_tipo, estado = p_estado;

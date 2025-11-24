@@ -9,7 +9,7 @@ $conn = new mysqli($server, $usuario, $contrasena, $db_nombre, $puerto);
 
 // Verificar conexión
 if ($conn->connect_error) {
-    die(json_encode([ // RESPONDER CON JSON
+    die(json_encode([ 
         "exito" => false, 
         "mensaje" => "Error de conexión: " . $conn->connect_error
     ]));
