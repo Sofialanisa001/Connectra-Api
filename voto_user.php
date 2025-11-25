@@ -33,6 +33,7 @@ if ($result) {
     foreach ($votos as $fila) {
         $item = [
             "id_publicacion" => $fila["id_publicacion"] !== null ? intval($fila["id_publicacion"]) : null,
+            "id_usuario" => $fila["id_usuario"] !== null ? intval($fila["id_usuario"]) : null,
             "id_comentario"  => $fila["id_comentario"] !== null ? intval($fila["id_comentario"]) : null,
             "tipo"           => $fila["tipo"],
             "target"         => $fila["target"]

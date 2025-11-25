@@ -11,8 +11,14 @@ CREATE PROCEDURE sp_guardar_voto(
 )
 BEGIN
 
-    IF p_id_publicacion = 0 THEN SET p_id_publicacion = NULL; END IF;
-    IF p_id_comentario = 0 THEN SET p_id_comentario = NULL; END IF;
+    IF p_target = 'COMENTARIO' THEN
+    SET p_id_publicacion = NULL;
+    END IF;
+
+    IF p_target = 'PUBLICACION' THEN
+        SET p_id_comentario = NULL;
+    END IF;
+
 
     IF p_estado = 'INACTIVO' THEN
         
@@ -44,6 +50,7 @@ CREATE PROCEDURE sp_obtener_votos_usuario(
 BEGIN
     SELECT 
         id_publicacion,
+        id_usuario,
         id_comentario,
         tipo,
         estado,

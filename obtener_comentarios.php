@@ -25,10 +25,7 @@ if ($result) {
         $item["fecha_creacion"] = $fila["fecha_hora_creacion"];
         $item["alias"] = $fila["alias"];
         
-        $item["avatar_usuario"] = "";
-        if(!empty($fila["avatar"])) {
-            $item["avatar_usuario"] = base64_encode($fila["avatar"]);
-        }
+     
 
         $item["likes"] = intval($fila["likes"]);
         $item["dislikes"] = intval($fila["dislikes"]);

@@ -12,8 +12,16 @@ if (!$data) {
 }
 
 $id_usuario     = $data["id_usuario"];
-$id_publicacion = isset($data["id_publicacion"]) ? $data["id_publicacion"] : "NULL";
-$id_comentario  = isset($data["id_comentario"]) ? $data["id_comentario"] : "NULL";
+$id_publicacion =
+    isset($data["id_publicacion"]) && $data["id_publicacion"] !== "" && $data["id_publicacion"] !== null
+        ? intval($data["id_publicacion"])
+        : "NULL";
+
+$id_comentario =
+    isset($data["id_comentario"]) && $data["id_comentario"] !== "" && $data["id_comentario"] !== null
+        ? intval($data["id_comentario"])
+        : "NULL";
+
 $tipo           = $data["tipo"];
 $target         = $data["target"];
 $estado         = $data["estado"]; 
